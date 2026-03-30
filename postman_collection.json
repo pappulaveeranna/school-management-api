@@ -1,6 +1,8 @@
 {
   "info": {
     "name": "School Management API",
+    "_postman_id": "school-management-api-collection",
+    "description": "API collection for School Management - Add School and List Schools endpoints",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -8,24 +10,59 @@
       "name": "Add School",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": { "raw": "https://school-management-api-production-2fb3.up.railway.app/addSchool", "host": ["school-management-api-production-2fb3.up.railway.app"], "path": ["addSchool"] },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"name\": \"Springfield Elementary\",\n  \"address\": \"123 Main St, Springfield\",\n  \"latitude\": 37.7749,\n  \"longitude\": -122.4194\n}"
-        }
+          "raw": "{\n  \"name\": \"Delhi Public School\",\n  \"address\": \"Sector 45, Noida\",\n  \"latitude\": 28.6139,\n  \"longitude\": 77.2090\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://school-management-api-production-2fb3.up.railway.app/addSchool",
+          "protocol": "https",
+          "host": [
+            "school-management-api-production-2fb3",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "addSchool"
+          ]
+        },
+        "description": "Add a new school to the database. Requires name, address, latitude and longitude."
       },
       "response": [
         {
-          "name": "Success - 201",
+          "name": "Success Response",
           "status": "Created",
           "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
           "body": "{\n  \"message\": \"School added successfully.\",\n  \"schoolId\": 1\n}"
         },
         {
-          "name": "Validation Error - 400",
+          "name": "Validation Error",
           "status": "Bad Request",
           "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
           "body": "{\n  \"error\": \"All fields (name, address, latitude, longitude) are required.\"\n}"
         }
       ]
@@ -34,27 +71,57 @@
       "name": "List Schools",
       "request": {
         "method": "GET",
+        "header": [],
         "url": {
-          "raw": "https://school-management-api-production-2fb3.up.railway.app/listSchools?latitude=37.7749&longitude=-122.4194",
-          "host": ["school-management-api-production-2fb3.up.railway.app"],
-          "path": ["listSchools"],
+          "raw": "https://school-management-api-production-2fb3.up.railway.app/listSchools?latitude=28.6139&longitude=77.2090",
+          "protocol": "https",
+          "host": [
+            "school-management-api-production-2fb3",
+            "up",
+            "railway",
+            "app"
+          ],
+          "path": [
+            "listSchools"
+          ],
           "query": [
-            { "key": "latitude", "value": "37.7749" },
-            { "key": "longitude", "value": "-122.4194" }
+            {
+              "key": "latitude",
+              "value": "28.6139",
+              "description": "User's latitude"
+            },
+            {
+              "key": "longitude",
+              "value": "77.2090",
+              "description": "User's longitude"
+            }
           ]
-        }
+        },
+        "description": "Fetch all schools sorted by proximity to the user's location."
       },
       "response": [
         {
-          "name": "Success - 200",
+          "name": "Success Response",
           "status": "OK",
           "code": 200,
-          "body": "{\n  \"count\": 1,\n  \"schools\": [\n    {\n      \"id\": 1,\n      \"name\": \"Springfield Elementary\",\n      \"address\": \"123 Main St, Springfield\",\n      \"latitude\": 37.7749,\n      \"longitude\": -122.4194,\n      \"distance_km\": 0\n    }\n  ]\n}"
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"count\": 1,\n  \"schools\": [\n    {\n      \"id\": 1,\n      \"name\": \"Delhi Public School\",\n      \"address\": \"Sector 45, Noida\",\n      \"latitude\": 28.6139,\n      \"longitude\": 77.2090,\n      \"distance_km\": 0\n    }\n  ]\n}"
         },
         {
-          "name": "Validation Error - 400",
+          "name": "Validation Error",
           "status": "Bad Request",
           "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
           "body": "{\n  \"error\": \"latitude and longitude query parameters are required.\"\n}"
         }
       ]
