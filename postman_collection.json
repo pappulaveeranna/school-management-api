@@ -9,7 +9,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": { "raw": "http://localhost:3000/addSchool", "host": ["localhost"], "port": "3000", "path": ["addSchool"] },
+        "url": { "raw": "https://school-management-api-production-2fb3.up.railway.app/addSchool", "host": ["school-management-api-production-2fb3.up.railway.app"], "path": ["addSchool"] },
         "body": {
           "mode": "raw",
           "raw": "{\n  \"name\": \"Springfield Elementary\",\n  \"address\": \"123 Main St, Springfield\",\n  \"latitude\": 37.7749,\n  \"longitude\": -122.4194\n}"
@@ -35,9 +35,8 @@
       "request": {
         "method": "GET",
         "url": {
-          "raw": "http://localhost:3000/listSchools?latitude=37.7749&longitude=-122.4194",
-          "host": ["localhost"],
-          "port": "3000",
+          "raw": "https://school-management-api-production-2fb3.up.railway.app/listSchools?latitude=37.7749&longitude=-122.4194",
+          "host": ["school-management-api-production-2fb3.up.railway.app"],
           "path": ["listSchools"],
           "query": [
             { "key": "latitude", "value": "37.7749" },
