@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "School Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add School",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "http://localhost:3000/addSchool", "host": ["localhost"], "port": "3000", "path": ["addSchool"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Springfield Elementary\",\n  \"address\": \"123 Main St, Springfield\",\n  \"latitude\": 37.7749,\n  \"longitude\": -122.4194\n}"
+        }
+      },
+      "response": [
+        {
+          "name": "Success - 201",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"message\": \"School added successfully.\",\n  \"schoolId\": 1\n}"
+        },
+        {
+          "name": "Validation Error - 400",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"error\": \"All fields (name, address, latitude, longitude) are required.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "List Schools",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/listSchools?latitude=37.7749&longitude=-122.4194",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["listSchools"],
+          "query": [
+            { "key": "latitude", "value": "37.7749" },
+            { "key": "longitude", "value": "-122.4194" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success - 200",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"count\": 1,\n  \"schools\": [\n    {\n      \"id\": 1,\n      \"name\": \"Springfield Elementary\",\n      \"address\": \"123 Main St, Springfield\",\n      \"latitude\": 37.7749,\n      \"longitude\": -122.4194,\n      \"distance_km\": 0\n    }\n  ]\n}"
+        },
+        {
+          "name": "Validation Error - 400",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"error\": \"latitude and longitude query parameters are required.\"\n}"
+        }
+      ]
+    }
+  ]
+}
